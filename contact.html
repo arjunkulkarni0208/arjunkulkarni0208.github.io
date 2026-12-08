@@ -4,72 +4,117 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Contact — Arjun Kulkarni</title>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html">Arjun Kulkarni</a>
-      <nav class="main-nav" id="mainNavContact">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="blog.html">Blog</a>
-        <a href="contact.html" class="active">Contact</a>
-      </nav>
-      <button id="navToggleContact" class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <div class="crab-stage" aria-hidden="true">
+      <div class="crab-bot" id="crabBot" title="Click me! *snip snip*">
+        <svg viewBox="0 0 68 34">
+          <g id="crabLegsA" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 20 L 9 18 L 6 25" />
+            <path d="M 18 24 L 11 23 L 9 27" />
+            <path d="M 50 22 L 58 20 L 61 26" />
+          </g>
+          <g id="crabLegsB" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 22 L 10 20 L 7 26" />
+            <path d="M 50 20 L 59 18 L 62 25" />
+            <path d="M 50 24 L 57 23 L 59 27" />
+          </g>
+          <line x1="27" y1="13" x2="27" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <line x1="41" y1="13" x2="41" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <circle cx="27" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle cx="41" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle id="crabPupilL" cx="27" cy="8" r="2" fill="#18181b" />
+          <circle id="crabPupilR" cx="41" cy="8" r="2" fill="#18181b" />
+          <rect x="17" y="12" width="34" height="15" rx="7" fill="#ff6b4a" stroke="#18181b" stroke-width="2.3" />
+          <rect x="24" y="17" width="20" height="4.5" rx="2" fill="#18181b" />
+          <circle cx="28" cy="19.2" r="1.2" fill="#06d6a0" />
+          <circle cx="40" cy="19.2" r="1.2" fill="#ffd166" />
+          <g class="crab-claw-l">
+            <path d="M 17 23 C 11 23, 10 29, 15 30 C 18 30, 19 27, 17 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+          <g class="crab-claw-r">
+            <path d="M 51 23 C 57 23, 58 29, 53 30 C 50 30, 49 27, 51 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="crab-bubble" id="crabBubble">*snip snip* 🦀</div>
+
+    <div class="header-bar">
+      <div class="container header-inner">
+        <div class="brand-cluster">
+          <a class="logo" href="index.html">Arjun Kulkarni</a>
+          <span class="telemetry-pill"><span class="led-dot"></span> <span id="coordReadout">X:0000 Y:0000</span></span>
+        </div>
+
+        <div class="header-actions">
+          <nav class="main-nav" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="active">Contact</a>
+          </nav>
+          <button class="fx-toggle" id="fxToggle" type="button" title="Toggle UI Synth Sounds">🔊 FX</button>
+          <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="contact-section">
-      <h1 class="scribble">Contact</h1>
-      <div class="contact-grid">
-        <div>
-          <h3>Say hi</h3>
-          <p>Email: <a href="mailto:mail.arjunkulkarni@gmail.com">mail.arjunkulkarni@gmail.com</a></p>
-          <p>Or use the form:</p>
-        </div>
+  <main class="container page-section">
+    <h1 class="zine-heading">CONTACT // OPEN CHANNEL</h1>
 
+    <div class="contact-grid">
+      <div class="contact-info reactive-card tech-corners">
+        <span class="mono" style="font-size:0.74rem;color:var(--coral);font-weight:700;">DIRECT_PING</span>
+        <h3 style="margin:0.35rem 0 0.6rem;font-size:1.3rem;">Say hi!</h3>
+        <p style="color:var(--muted);margin-top:0;">
+          Whether it's about robotics, AI projects, <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a>, or jamming on music — drop a message!
+        </p>
+        <p class="mono" style="font-size:0.86rem;word-break:break-all;">
+          Email: <a class="tech-link" href="mailto:mail.arjunkulkarni@gmail.com">mail.arjunkulkarni@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="contact-form-card reactive-card tech-corners">
         <form class="contact-form" action="https://formspree.io/f/xqankpge" method="POST">
           <label>
-            <span>Email</span>
-            <input type="email" name="_replyto" required>
+            <span>YOUR_EMAIL</span>
+            <input type="email" name="_replyto" placeholder="you@example.com" required>
           </label>
 
           <label>
-            <span>Message</span>
-            <textarea name="message" rows="6" required></textarea>
+            <span>TRANSMISSION_MESSAGE</span>
+            <textarea name="message" rows="5" placeholder="Hey Arjun, let's build something cool..." required></textarea>
           </label>
 
-          <button class="btn" type="submit">Send</button>
+          <button class="btn" type="submit">Send Transmission →</button>
         </form>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <strong>Arjun Kulkarni</strong>
-        <p>Maker • Developer • Musician</p>
+        <p class="mono" style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--muted);">Maker • Developer • Musician • <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a></p>
       </div>
       <div class="socials">
-        <a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank">in</a>
-        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank">Buy Me a Coffee</a>
-        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank">Insta</a>
+        <a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank" rel="noopener">☕ Coffee</a>
+        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank" rel="noopener">Insta</a>
       </div>
     </div>
-    <div class="copyright">© <span id="year5"></span> Arjun Kulkarni</div>
+    <div class="copyright">© <span id="year"></span> Arjun Kulkarni</div>
   </footer>
 
-<script>
-  document.getElementById('year5').textContent = new Date().getFullYear();
-  document.getElementById('navToggleContact').addEventListener('click', ()=> {
-    document.getElementById('mainNavContact').classList.toggle('open');
-  });
-</script>
+  <script src="js/main.js"></script>
 </body>
 </html>

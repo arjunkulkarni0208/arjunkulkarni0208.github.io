@@ -4,41 +4,88 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Blog — Arjun Kulkarni</title>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html">Arjun Kulkarni</a>
-      <nav class="main-nav" id="mainNavBlog">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="blog.html" class="active">Blog</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <button id="navToggleBlog" class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <div class="crab-stage" aria-hidden="true">
+      <div class="crab-bot" id="crabBot" title="Click me! *snip snip*">
+        <svg viewBox="0 0 68 34">
+          <g id="crabLegsA" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 20 L 9 18 L 6 25" />
+            <path d="M 18 24 L 11 23 L 9 27" />
+            <path d="M 50 22 L 58 20 L 61 26" />
+          </g>
+          <g id="crabLegsB" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 22 L 10 20 L 7 26" />
+            <path d="M 50 20 L 59 18 L 62 25" />
+            <path d="M 50 24 L 57 23 L 59 27" />
+          </g>
+          <line x1="27" y1="13" x2="27" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <line x1="41" y1="13" x2="41" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <circle cx="27" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle cx="41" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle id="crabPupilL" cx="27" cy="8" r="2" fill="#18181b" />
+          <circle id="crabPupilR" cx="41" cy="8" r="2" fill="#18181b" />
+          <rect x="17" y="12" width="34" height="15" rx="7" fill="#ff6b4a" stroke="#18181b" stroke-width="2.3" />
+          <rect x="24" y="17" width="20" height="4.5" rx="2" fill="#18181b" />
+          <circle cx="28" cy="19.2" r="1.2" fill="#06d6a0" />
+          <circle cx="40" cy="19.2" r="1.2" fill="#ffd166" />
+          <g class="crab-claw-l">
+            <path d="M 17 23 C 11 23, 10 29, 15 30 C 18 30, 19 27, 17 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+          <g class="crab-claw-r">
+            <path d="M 51 23 C 57 23, 58 29, 53 30 C 50 30, 49 27, 51 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="crab-bubble" id="crabBubble">*snip snip* 🦀</div>
+
+    <div class="header-bar">
+      <div class="container header-inner">
+        <div class="brand-cluster">
+          <a class="logo" href="index.html">Arjun Kulkarni</a>
+          <span class="telemetry-pill"><span class="led-dot"></span> <span id="coordReadout">X:0000 Y:0000</span></span>
+        </div>
+
+        <div class="header-actions">
+          <nav class="main-nav" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="blog.html" class="active">Blog</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+          <button class="fx-toggle" id="fxToggle" type="button" title="Toggle UI Synth Sounds">🔊 FX</button>
+          <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container page-section">
+    <div class="section-bar">
+      <h1 class="zine-heading" style="margin:0;">BLOG // BUILD LOGS &amp; NOTES</h1>
+      <span class="section-hint">KULKARNI CHRONICLES</span>
+    </div>
+
     <section class="blog-list">
-      <h1 class="scribble">Blog</h1>
-
-      <article class="post">
-        <h2><a href="https://arjunkulkarniblogs.blogspot.com/2025/12/hello-world.html" target="_blank">Hello World</a></h2>
-        <p class="meta">Dec 19, 2025 · Intro · 8 min read</p>
-        <p>Just an introduction and life update. Continue reading... </p>
+      <article class="post reactive-card tech-corners">
+        <p class="meta">DEC 19, 2025 · INTRO · 8 MIN READ</p>
+        <h2><a href="https://arjunkulkarniblogs.blogspot.com/2025/12/hello-world.html" target="_blank" rel="noopener">Hello World ↗</a></h2>
+        <p style="margin:0 0 0.85rem;color:var(--muted);">Just an introduction and life update.</p>
+        <a class="btn btn-secondary btn-sm" href="https://arjunkulkarniblogs.blogspot.com/2025/12/hello-world.html" target="_blank" rel="noopener">Continue reading →</a>
       </article>
 
-      <article class="post">
-        <h2><a href="https://arjunkulkarniblogs.blogspot.com/2025/12/week-1-side-project-in-preparatory-leave.html" target="_blank">Week 1</a></h2>
-        <p class="meta">Dec 19, 2025 · Robotics · 8 min read</p>
-        <p>Side Project in Preparatory Leave. Continue reading... </p>
+      <article class="post reactive-card tech-corners">
+        <p class="meta">DEC 19, 2025 · ROBOTICS · 8 MIN READ</p>
+        <h2><a href="https://arjunkulkarniblogs.blogspot.com/2025/12/week-1-side-project-in-preparatory-leave.html" target="_blank" rel="noopener">Week 1: Side Project in Preparatory Leave ↗</a></h2>
+        <p style="margin:0 0 0.85rem;color:var(--muted);">Side Project in Preparatory Leave — robotics tinkering and build notes.</p>
+        <a class="btn btn-secondary btn-sm" href="https://arjunkulkarniblogs.blogspot.com/2025/12/week-1-side-project-in-preparatory-leave.html" target="_blank" rel="noopener">Continue reading →</a>
       </article>
-
-      <!-- more posts -->
     </section>
   </main>
 
@@ -46,24 +93,18 @@
     <div class="container footer-inner">
       <div>
         <strong>Arjun Kulkarni</strong>
-        <p>Maker • Developer • Musician</p>
+        <p class="mono" style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--muted);">Maker • Developer • Musician • <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a></p>
       </div>
       <div class="socials">
-        <a href="#" aria-label="GitHub" class="social">GH</a><a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank">in</a>
-        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank">Buy Me a Coffee</a>
-        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank">Insta</a>
-        
+        <a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank" rel="noopener">☕ Coffee</a>
+        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank" rel="noopener">Insta</a>
       </div>
     </div>
-    <div class="copyright">© <span id="year4"></span> Arjun Kulkarni</div>
+    <div class="copyright">© <span id="year"></span> Arjun Kulkarni</div>
   </footer>
 
-<script>
-  document.getElementById('year4').textContent = new Date().getFullYear();
-  document.getElementById('navToggleBlog').addEventListener('click', ()=> {
-    document.getElementById('mainNavBlog').classList.toggle('open');
-  });
-</script>
+  <script src="js/main.js"></script>
 </body>
 </html>

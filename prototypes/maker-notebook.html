@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prototype 1: Maker's Notebook — Arjun Kulkarni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fcf7f0;
+      --dot: #dfd2c3;
+      --surface: #ffffff;
+      --ink: #2a1d17;
+      --muted: #6c5b52;
+      --coffee: #6f4e37;
+      --accent: #c86432;
+      --border: #e5d8ca;
+      --shadow: rgba(42, 29, 23, 0.08);
+    }
+    [data-theme="espresso"] {
+      --bg: #1b1411;
+      --dot: #332620;
+      --surface: #251c18;
+      --ink: #f7efe8;
+      --muted: #b8a599;
+      --coffee: #d49a6a;
+      --accent: #e58d58;
+      --border: #3d2e27;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      line-height: 1.55;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .container { width: min(1060px, calc(100% - 2rem)); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px dashed var(--border);
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+    .logo {
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.55rem;
+      color: var(--coffee);
+      text-decoration: none;
+    }
+    nav { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--accent); }
+    .theme-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-family: "JetBrains Mono", monospace;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.2rem;
+      align-items: center;
+      padding: 3.2rem 0 2.4rem;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--coffee);
+      margin-bottom: 0.8rem;
+    }
+    h1 {
+      font-family: "Patrick Hand", cursive;
+      font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+      line-height: 1.1;
+      margin: 0 0 0.8rem;
+    }
+    .underline {
+      text-decoration: underline wavy var(--accent);
+      text-underline-offset: 6px;
+    }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 52ch; margin: 0 0 1.35rem; }
+    .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: 1.5px solid var(--coffee);
+    }
+    .btn-primary { background: var(--coffee); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--border); }
+
+    /* Interactive Robot Card */
+    .bot-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 14px 30px var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    .bot-note {
+      font-family: "Patrick Hand", cursive;
+      font-size: 1.1rem;
+      background: color-mix(in srgb, var(--coffee) 10%, var(--surface));
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 0.45rem 0.8rem;
+      margin-bottom: 0.75rem;
+      min-height: 2.3rem;
+    }
+    .bot-svg {
+      width: 210px;
+      height: 195px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .bot-svg:hover { transform: translateY(-3px); }
+    .mood-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+    .mood-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .mood-btn.active {
+      background: var(--coffee);
+      color: #fff;
+      border-color: var(--coffee);
+    }
+    @keyframes scanGlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    .scanning .antenna-dot { animation: scanGlow 0.7s infinite; }
+
+    /* Workbench / Now strip */
+    .now-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1rem 0 2.5rem;
+    }
+    .note-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      box-shadow: 0 6px 16px var(--shadow);
+    }
+    .note-box small {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--accent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .note-box h3 { margin: 0.25rem 0 0.35rem; font-size: 1.02rem; }
+    .note-box p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* Projects */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1rem;
+    }
+    .section-head h2 { font-family: "Patrick Hand", cursive; font-size: 2rem; margin: 0; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      padding-bottom: 3rem;
+    }
+    .proj {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem;
+      box-shadow: 0 8px 18px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .proj img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .proj h3 { margin: 0.2rem 0 0; font-size: 1.04rem; }
+    .proj p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1; }
+    .specs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .specs span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--coffee) 10%, var(--bg));
+      color: var(--coffee);
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .now-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <a class="logo" href="#">Arjun Kulkarni</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+        <button class="theme-btn" id="themeBtn" type="button">🌙 Espresso</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag-pill">MIT-WPU Pune • ECE (AI &amp; ML)</span>
+        <h1>Maker, developer &amp; <span class="underline">tiny-robot</span> tinkerer.</h1>
+        <p class="lead">
+          I build autonomous hardware, local AI assistants, and occasional music over way too much coffee.
+          Meet <strong>CuteBit</strong> on the right—move your cursor or tap a mood!
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">Explore Projects →</a>
+          <a class="btn btn-ghost" href="#">☕ Buy Me a Coffee</a>
+        </div>
+      </div>
+
+      <div class="bot-card" id="botCard">
+        <div class="bot-note" id="botSpeech">Hi! I'm CuteBit. Move your mouse or click me!</div>
+        <svg class="bot-svg" id="cutebitSvg" viewBox="0 0 220 200" aria-label="Interactive CuteBit Robot">
+          <!-- Antenna -->
+          <line x1="110" y1="36" x2="110" y2="16" stroke="var(--coffee)" stroke-width="4" stroke-linecap="round"/>
+          <circle class="antenna-dot" cx="110" cy="14" r="7" fill="var(--accent)"/>
+          <!-- Ears / Headphones -->
+          <rect x="34" y="66" width="14" height="44" rx="7" fill="var(--coffee)"/>
+          <rect x="172" y="66" width="14" height="44" rx="7" fill="var(--coffee)"/>
+          <!-- Head -->
+          <rect x="46" y="36" width="128" height="98" rx="24" fill="var(--surface)" stroke="var(--coffee)" stroke-width="4"/>
+          <!-- Visor screen -->
+          <rect x="60" y="52" width="100" height="58" rx="14" fill="#1e1714"/>
+          <!-- Eyes -->
+          <g id="eyesGroup">
+            <circle cx="88" cy="79" r="9" fill="#ffd166"/>
+            <circle cx="132" cy="79" r="9" fill="#ffd166"/>
+            <circle class="pupil" id="pupilL" cx="88" cy="79" r="4" fill="#1e1714"/>
+            <circle class="pupil" id="pupilR" cx="132" cy="79" r="4" fill="#1e1714"/>
+          </g>
+          <!-- Mouth -->
+          <path id="botMouth" d="M 96 96 Q 110 105 124 96" stroke="#ffd166" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- Body -->
+          <rect x="68" y="138" width="84" height="44" rx="14" fill="var(--coffee)"/>
+          <!-- Coffee badge on chest -->
+          <text x="110" y="166" text-anchor="middle" font-size="18" fill="#fff">☕</text>
+          <!-- Wheels / feet -->
+          <rect x="76" y="182" width="22" height="10" rx="5" fill="var(--ink)"/>
+          <rect x="122" y="182" width="22" height="10" rx="5" fill="var(--ink)"/>
+        </svg>
+
+        <div class="mood-bar">
+          <button class="mood-btn active" data-mood="happy" type="button">😊 Happy</button>
+          <button class="mood-btn" data-mood="scan" type="button">📡 Scan</button>
+          <button class="mood-btn" data-mood="coffee" type="button">☕ Caffeinated</button>
+          <button class="mood-btn" data-mood="sleep" type="button">💤 Nap</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="now-strip">
+      <div class="note-box">
+        <small>01 / Workbench</small>
+        <h3>Recon-UGV Field Tests</h3>
+        <p>Refining ESP32 live video streaming and low-latency rover telemetry.</p>
+      </div>
+      <div class="note-box">
+        <small>02 / Local AI</small>
+        <h3>JARVIS Offline Stack</h3>
+        <p>Experimenting with faster Whisper + Mistral voice loops on Linux.</p>
+      </div>
+      <div class="note-box">
+        <small>03 / After Hours</small>
+        <h3>Guitar &amp; Audio</h3>
+        <p>Recording acoustic loops and tinkering with DIY synth patches.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--muted);">4 hardware &amp; AI builds</span>
+      </div>
+      <div class="projects-grid">
+        <article class="proj">
+          <img src="../assets/cutebit.jpg" alt="CuteBit Robot">
+          <h3>CuteBit Robot</h3>
+          <p>AI robot pet &amp; desktop companion with expressive reactions.</p>
+          <div class="specs"><span>Robotics</span><span>AI Pet</span></div>
+        </article>
+        <article class="proj">
+          <img src="../assets/jarvis.jpg" alt="JARVIS">
+          <h3>JARVIS Voice Agent</h3>
+          <p>Local voice assistant built with Whisper, Mistral LLM, and EdgeTTS.</p>
+          <div class="specs"><span>Python</span><span>Mistral</span><span>Whisper</span></div>
+        </article>
+        <article class="proj">
+          <img src="../assets/hospital.jpg" alt="Hospital Assistant">
+          <h3>Hospital Assistant</h3>
+          <p>Offline smart touchscreen kiosk for patient guidance and triage.</p>
+          <div class="specs"><span>Offline AI</span><span>Kiosk UI</span></div>
+        </article>
+        <article class="proj">
+          <img src="../assets/recon-ugv.png" alt="Disaster Reconnaissance UGV">
+          <h3>Disaster Recon UGV</h3>
+          <p>ESP32 unmanned ground vehicle with live camera streaming for disaster zones.</p>
+          <div class="specs"><span>ESP32</span><span>UGV</span><span>Video</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Dark / Light Espresso theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') === 'espresso';
+      document.documentElement.setAttribute('data-theme', dark ? '' : 'espresso');
+      themeBtn.textContent = dark ? '🌙 Espresso' : '☀️ Paper';
+    });
+
+    // CuteBit cursor-tracking eyes + moods
+    const svg = document.getElementById('cutebitSvg');
+    const pupilL = document.getElementById('pupilL');
+    const pupilR = document.getElementById('pupilR');
+    const botMouth = document.getElementById('botMouth');
+    const botSpeech = document.getElementById('botSpeech');
+    const botCard = document.getElementById('botCard');
+    let currentMood = 'happy';
+
+    const moods = {
+      happy: { text: "Ready to build something cool today!", mouth: "M 96 96 Q 110 106 124 96" },
+      scan: { text: "Scanning disaster zone... telemetry nominal 📡", mouth: "M 96 98 L 124 98" },
+      coffee: { text: "Espresso levels at 100%. Robotics mode ON ☕", mouth: "M 94 94 Q 110 110 126 94" },
+      sleep: { text: "Zzz... dreaming in Python & C++ 💤", mouth: "M 102 99 Q 110 95 118 99" }
+    };
+
+    function setMood(mood) {
+      currentMood = mood;
+      botSpeech.textContent = moods[mood].text;
+      botMouth.setAttribute('d', moods[mood].mouth);
+      botCard.classList.toggle('scanning', mood === 'scan');
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mood === mood);
+      });
+    }
+
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => setMood(btn.dataset.mood));
+    });
+
+    const moodOrder = ['happy', 'scan', 'coffee', 'sleep'];
+    svg.addEventListener('click', () => {
+      const next = moodOrder[(moodOrder.indexOf(currentMood) + 1) % moodOrder.length];
+      setMood(next);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = svg.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.4;
+      const dx = Math.max(-4, Math.min(4, (e.clientX - cx) / 45));
+      const dy = Math.max(-4, Math.min(4, (e.clientY - cy) / 45));
+      pupilL.setAttribute('cx', 88 + dx);
+      pupilL.setAttribute('cy', 79 + dy);
+      pupilR.setAttribute('cx', 132 + dx);
+      pupilR.setAttribute('cy', 79 + dy);
+    });
+  </script>
+</body>
+</html>

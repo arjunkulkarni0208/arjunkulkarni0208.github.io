@@ -4,80 +4,126 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>About — Arjun Kulkarni</title>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html">Arjun Kulkarni</a>
-      <nav class="main-nav" id="mainNavAbout">
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="blog.html">Blog</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <button id="navToggleAbout" class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <div class="crab-stage" aria-hidden="true">
+      <div class="crab-bot" id="crabBot" title="Click me! *snip snip*">
+        <svg viewBox="0 0 68 34">
+          <g id="crabLegsA" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 20 L 9 18 L 6 25" />
+            <path d="M 18 24 L 11 23 L 9 27" />
+            <path d="M 50 22 L 58 20 L 61 26" />
+          </g>
+          <g id="crabLegsB" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 22 L 10 20 L 7 26" />
+            <path d="M 50 20 L 59 18 L 62 25" />
+            <path d="M 50 24 L 57 23 L 59 27" />
+          </g>
+          <line x1="27" y1="13" x2="27" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <line x1="41" y1="13" x2="41" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <circle cx="27" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle cx="41" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle id="crabPupilL" cx="27" cy="8" r="2" fill="#18181b" />
+          <circle id="crabPupilR" cx="41" cy="8" r="2" fill="#18181b" />
+          <rect x="17" y="12" width="34" height="15" rx="7" fill="#ff6b4a" stroke="#18181b" stroke-width="2.3" />
+          <rect x="24" y="17" width="20" height="4.5" rx="2" fill="#18181b" />
+          <circle cx="28" cy="19.2" r="1.2" fill="#06d6a0" />
+          <circle cx="40" cy="19.2" r="1.2" fill="#ffd166" />
+          <g class="crab-claw-l">
+            <path d="M 17 23 C 11 23, 10 29, 15 30 C 18 30, 19 27, 17 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+          <g class="crab-claw-r">
+            <path d="M 51 23 C 57 23, 58 29, 53 30 C 50 30, 49 27, 51 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="crab-bubble" id="crabBubble">*snip snip* 🦀</div>
+
+    <div class="header-bar">
+      <div class="container header-inner">
+        <div class="brand-cluster">
+          <a class="logo" href="index.html">Arjun Kulkarni</a>
+          <span class="telemetry-pill"><span class="led-dot"></span> <span id="coordReadout">X:0000 Y:0000</span></span>
+        </div>
+
+        <div class="header-actions">
+          <nav class="main-nav" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+          <button class="fx-toggle" id="fxToggle" type="button" title="Toggle UI Synth Sounds">🔊 FX</button>
+          <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="about-me">
-      <h1 class="scribble">About</h1>
-      <div class="about-grid">
-        <div class="about-photo">
-          <img src="assets/profile.jpg" alt="Profile photo">
-        </div>
-        <div class="about-text">
-          <p>I’m a Nagpur native currently studying Electronics & Communication (AI & ML) at MIT-WPU, Pune. My interests sit somewhere between technology and art. If I'm not working on robotics or programming, I'm probably playing my guitar or singing. I just love building cool things and making good music.</p>
-          <div style="margin-top: 50px;">
-            <script type="text/javascript" 
-                src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" 
-                data-name="bmc-button" 
-                data-slug="arjunkulkarni" 
-                data-color="#6f4e37" 
-                data-emoji="☕" 
-                data-font="Cookie" 
-                data-text="Buy me a coffee" 
-                data-outline-color="#ffffff" 
-                data-font-color="#ffffff" 
-                data-coffee-color="#FFDD00">
-            </script>
+  <main class="container page-section">
+    <h1 class="zine-heading">ABOUT // MAKER &amp; MUSICIAN</h1>
+
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="assets/profile.jpg" alt="Arjun Kulkarni profile photo">
+        <div class="about-photo-caption">NAGPUR → PUNE // ECE (AI &amp; ML)</div>
+      </div>
+
+      <div class="about-panel reactive-card tech-corners">
+        <p style="margin-top:0;font-size:1.05rem;">
+          I’m a Nagpur native currently studying <strong>Electronics &amp; Communication (AI &amp; ML)</strong> at <strong>MIT-WPU, Pune</strong>, and working on competitive robotics at
+          <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a>.
+        </p>
+        <p style="color:var(--muted);">
+          My interests sit somewhere between technology and art. If I'm not working on robotics or programming, I'm probably playing my guitar or singing. I just love building cool things and making good music.
+        </p>
+
+        <div class="role-callout">
+          <div>
+            <span class="mono" style="font-size:0.74rem;color:var(--coral);font-weight:700;">CURRENTLY BUILDING AT</span>
+            <div style="font-weight:800;font-size:1.05rem;">MIT Tech Team (Robocon)</div>
           </div>
-          <h3>Skills</h3>
-          <ul class="skills">
-            <li>Robotics / Artificial Intelligence</li>
-            <li>Python / Linux</li>
-            <li>Cyber security / Hacking</li>
-            <li>Audio / Music production</li>
-          </ul>
+          <a class="btn btn-mint btn-sm" href="https://robocon.in" target="_blank" rel="noopener">Visit robocon.in ↗</a>
+        </div>
+
+        <h3 class="mono" style="font-size:0.95rem;margin-bottom:0.4rem;">CORE_SKILLS</h3>
+        <ul class="skills">
+          <li>Robotics / Artificial Intelligence</li>
+          <li>Python / Linux</li>
+          <li>Cyber security / Hacking</li>
+          <li>Audio / Music production</li>
+        </ul>
+
+        <div class="cta-row" style="margin-top:1rem;">
+          <a class="btn" href="https://buymeacoffee.com/arjunkulkarni" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+          <a class="btn btn-secondary" href="projects.html">Explore Projects →</a>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <strong>Arjun Kulkarni</strong>
-        <p>Maker • Developer • Musician</p>
+        <p class="mono" style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--muted);">Maker • Developer • Musician • <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a></p>
       </div>
       <div class="socials">
-        <a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank">in</a>
-        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank">Buy Me a Coffee</a>
-        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank">Insta</a>
+        <a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank" rel="noopener">☕ Coffee</a>
+        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank" rel="noopener">Insta</a>
       </div>
     </div>
-    <div class="copyright">© <span id="year2"></span> Arjun Kulkarni</div>
+    <div class="copyright">© <span id="year"></span> Arjun Kulkarni</div>
   </footer>
 
-<script>
-  document.getElementById('year2').textContent = new Date().getFullYear();
-  document.getElementById('navToggleAbout').addEventListener('click', ()=> {
-    document.getElementById('mainNavAbout').classList.toggle('open');
-  });
-</script>
+  <script src="js/main.js"></script>
 </body>
 </html>

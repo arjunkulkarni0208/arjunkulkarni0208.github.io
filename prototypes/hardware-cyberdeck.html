@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prototype 2: Hardware Cyberdeck — Arjun Kulkarni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --border: #233042;
+      --ink: #e7eef7;
+      --muted: #8ea0b5;
+      --amber: #f59e0b;
+      --mint: #34d399;
+      --grid: rgba(52, 211, 153, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.5;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .container { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; }
+
+    /* Top Telemetry Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 20, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+    nav { display: flex; gap: 1.2rem; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-family: "JetBrains Mono", monospace;
+    }
+    nav a:hover { color: var(--amber); }
+
+    /* Hero + Interactive Rover Arena */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      padding: 2.8rem 0 2rem;
+      align-items: stretch;
+    }
+    .hud-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hud-label {
+      font-size: 0.74rem;
+      color: var(--mint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.12;
+      margin: 0 0 0.8rem;
+    }
+    h1 span { color: var(--amber); }
+    .sub { color: var(--muted); margin: 0 0 1.2rem; }
+
+    /* Interactive Terminal */
+    .terminal {
+      background: #070a0e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      font-size: 0.82rem;
+    }
+    .term-out {
+      color: var(--mint);
+      min-height: 3.1rem;
+      margin-bottom: 0.6rem;
+      white-space: pre-line;
+    }
+    .term-input-row { display: flex; align-items: center; gap: 0.5rem; }
+    .term-input-row span { color: var(--amber); }
+    .term-input-row input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+    }
+    .cmd-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .cmd-chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.73rem;
+      cursor: pointer;
+    }
+    .cmd-chip:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* Rover Driving Arena */
+    .arena-wrap {
+      position: relative;
+      height: 220px;
+      background: #070a0e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+    .rover {
+      position: absolute;
+      width: 56px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      transition: left 0.08s linear, top 0.08s linear;
+    }
+    .arena-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .dpad { display: flex; gap: 0.35rem; }
+    .dpad button {
+      background: #070a0e;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .dpad button:hover { border-color: var(--mint); color: var(--mint); }
+    .coords { font-size: 0.76rem; color: var(--muted); }
+
+    /* Modules Grid */
+    .grid-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0.6rem 0 0.9rem;
+    }
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+      padding-bottom: 3rem;
+    }
+    .mod {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .mod:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .mod img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 0.65rem;
+      border: 1px solid var(--border);
+    }
+    .mod h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+    .mod p { margin: 0 0 0.65rem; color: var(--muted); font-size: 0.85rem; }
+    .mod-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--mint);
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand mono" href="#"><span class="status-dot"></span> ARJUN_KULKARNI // ECE_AIML</a>
+      <nav>
+        <a href="#modules">/projects</a>
+        <a href="#">/about</a>
+        <a href="#">/blog</a>
+        <a href="#">/contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hud-panel">
+        <div>
+          <div class="hud-label mono">[ SYS.ONLINE :: PUNE, IN ]</div>
+          <h1>Building <span>autonomous systems</span> &amp; local AI.</h1>
+          <p class="sub">Electronics &amp; Communication (AI/ML) student crafting robotics hardware, offline voice agents, and Linux tooling.</p>
+        </div>
+
+        <div class="terminal mono">
+          <div class="term-out" id="termOut">jarvis&gt; ready. Type a command or click a chip below.</div>
+          <div class="term-input-row">
+            <span>jarvis&gt;</span>
+            <input id="termInput" type="text" placeholder="try: help, skills, recon, music" autocomplete="off" />
+          </div>
+          <div class="cmd-chips">
+            <button class="cmd-chip mono" data-cmd="skills" type="button">skills</button>
+            <button class="cmd-chip mono" data-cmd="recon" type="button">recon</button>
+            <button class="cmd-chip mono" data-cmd="music" type="button">music</button>
+            <button class="cmd-chip mono" data-cmd="coffee" type="button">coffee</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-panel">
+        <div class="hud-label mono">[ INTERACTIVE UGV SANDBOX :: USE WASD / BUTTONS ]</div>
+        <div class="arena-wrap" id="arena">
+          <svg class="rover" id="rover" viewBox="0 0 64 50" style="left: 50%; top: 50%;">
+            <!-- Wheels -->
+            <rect x="6" y="4" width="14" height="8" rx="2" fill="#f59e0b"/>
+            <rect x="44" y="4" width="14" height="8" rx="2" fill="#f59e0b"/>
+            <rect x="6" y="38" width="14" height="8" rx="2" fill="#f59e0b"/>
+            <rect x="44" y="38" width="14" height="8" rx="2" fill="#f59e0b"/>
+            <!-- Chassis -->
+            <rect x="10" y="10" width="44" height="30" rx="6" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+            <!-- ESP32 Cam -->
+            <rect x="44" y="18" width="12" height="14" rx="2" fill="#34d399"/>
+            <circle cx="52" cy="25" r="3" fill="#070a0e"/>
+            <!-- Radar arc -->
+            <path d="M 58 17 Q 64 25 58 33" stroke="#34d399" stroke-width="2" fill="none" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="arena-controls">
+          <div class="dpad">
+            <button data-dir="left" type="button">←</button>
+            <button data-dir="up" type="button">↑</button>
+            <button data-dir="down" type="button">↓</button>
+            <button data-dir="right" type="button">→</button>
+          </div>
+          <div class="coords mono" id="coords">POS: (50%, 50%) • LINK: OK</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="grid-title">
+        <h2 class="mono" style="font-size:1.15rem;margin:0;">DEPLOYED_MODULES</h2>
+        <span class="mono" style="font-size:0.78rem;color:var(--muted);">[4 / 4 ONLINE]</span>
+      </div>
+      <div class="modules">
+        <article class="mod">
+          <img src="../assets/recon-ugv.png" alt="Disaster Recon UGV">
+          <h3>Disaster Recon UGV</h3>
+          <p>ESP32-powered rover with live camera streaming for disaster zones.</p>
+          <div class="mod-foot mono"><span>ESP32 • VIDEO</span><span>ID: 01</span></div>
+        </article>
+        <article class="mod">
+          <img src="../assets/jarvis.jpg" alt="JARVIS">
+          <h3>JARVIS Voice Agent</h3>
+          <p>Offline AI agent powered by Whisper, Mistral LLM, and EdgeTTS.</p>
+          <div class="mod-foot mono"><span>LLM • AUDIO</span><span>ID: 02</span></div>
+        </article>
+        <article class="mod">
+          <img src="../assets/cutebit.jpg" alt="CuteBit">
+          <h3>CuteBit Robot</h3>
+          <p>Compact AI robot pet and desktop assistant prototype.</p>
+          <div class="mod-foot mono"><span>ROBOTICS</span><span>ID: 03</span></div>
+        </article>
+        <article class="mod">
+          <img src="../assets/hospital.jpg" alt="Hospital Assistant">
+          <h3>Hospital Assistant</h3>
+          <p>Offline touchscreen kiosk guiding patients to the right doctor.</p>
+          <div class="mod-foot mono"><span>KIOSK • AI</span><span>ID: 04</span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Terminal command handler
+    const termOut = document.getElementById('termOut');
+    const termInput = document.getElementById('termInput');
+    const responses = {
+      help: "Commands: skills | recon | music | coffee | clear",
+      skills: "Robotics, AI/ML, Python, Linux, Cybersecurity, Music Production.",
+      recon: "Recon-UGV: ESP32 rover + live cam feed -> github.com/arjunkulkarni0208/Recon-UGV",
+      music: "Guitarist, vocalist & audio tinkerer. Always jamming between builds.",
+      coffee: "Status: Critically low. Refuel recommended -> buymeacoffee.com/arjunkulkarni"
+    };
+
+    function runCmd(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      if (cmd === 'clear') { termOut.textContent = "jarvis> console cleared."; return; }
+      termOut.textContent = `$ ${cmd}\n` + (responses[cmd] || `Unknown command "${cmd}". Try "help".`);
+    }
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { runCmd(termInput.value); termInput.value = ''; }
+    });
+    document.querySelectorAll('.cmd-chip').forEach(btn => {
+      btn.addEventListener('click', () => runCmd(btn.dataset.cmd));
+    });
+
+    // Interactive rover movement (WASD / Arrows / Buttons)
+    const rover = document.getElementById('rover');
+    const coords = document.getElementById('coords');
+    let rx = 50, ry = 50, angle = 0;
+
+    function moveRover(dx, dy, rot) {
+      rx = Math.max(10, Math.min(90, rx + dx));
+      ry = Math.max(14, Math.min(86, ry + dy));
+      angle = rot;
+      rover.style.left = rx + '%';
+      rover.style.top = ry + '%';
+      rover.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+      coords.textContent = `POS: (${rx}%, ${ry}%) • HDG: ${angle}°`;
+    }
+
+    const dirs = {
+      up: [0, -7, -90],
+      down: [0, 7, 90],
+      left: [-7, 0, 180],
+      right: [7, 0, 0]
+    };
+    document.querySelectorAll('.dpad button').forEach(b => {
+      b.addEventListener('click', () => moveRover(...dirs[b.dataset.dir]));
+    });
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement === termInput) return;
+      const map = { w: 'up', ArrowUp: 'up', s: 'down', ArrowDown: 'down', a: 'left', ArrowLeft: 'left', d: 'right', ArrowRight: 'right' };
+      if (map[e.key]) { e.preventDefault(); moveRover(...dirs[map[e.key]]); }
+    });
+  </script>
+</body>
+</html>

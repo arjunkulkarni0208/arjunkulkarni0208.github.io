@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio Design Prototypes — Arjun Kulkarni</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #141414; color: #f5f5f5; }
+    .shell { display: flex; flex-direction: column; height: 100%; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 1rem;
+      background: #1d1d1f;
+      border-bottom: 1px solid #303036;
+      flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid #3a3a42;
+      background: #27272b;
+      color: #e4e4e7;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: #6f4e37; border-color: #c89166; color: #fff; }
+    .open-link { color: #a1a1aa; font-size: 0.85rem; text-decoration: none; }
+    .open-link:hover { color: #fff; }
+    iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-src="maker-notebook.html" type="button">1. Maker's Notebook (CuteBit)</button>
+        <button class="tab" data-src="hardware-cyberdeck.html" type="button">2. Hardware Cyberdeck (UGV + Terminal)</button>
+        <button class="tab" data-src="lofi-synth-zine.html" type="button">3. Lo-Fi Synth Zine (BeatBot)</button>
+      </div>
+      <a class="open-link" id="directLink" href="maker-notebook.html" target="_blank">Open current in new tab ↗</a>
+    </div>
+    <iframe id="previewFrame" src="maker-notebook.html" title="Design Prototype Preview"></iframe>
+  </div>
+
+  <script>
+    const frame = document.getElementById('previewFrame');
+    const directLink = document.getElementById('directLink');
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const src = tab.dataset.src;
+        frame.src = src;
+        directLink.href = src;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

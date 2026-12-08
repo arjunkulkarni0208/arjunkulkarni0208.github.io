@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prototype 3: Lo-Fi Synth Zine — Arjun Kulkarni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Patrick+Hand&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fdf5e6;
+      --ink: #18181b;
+      --coral: #ff6b4a;
+      --mustard: #ffd166;
+      --mint: #06d6a0;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .container { width: min(1060px, calc(100% - 2rem)); margin: 0 auto; }
+
+    /* Zine Masthead */
+    header {
+      border-bottom: 3px solid var(--ink);
+      background: var(--mustard);
+    }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      padding: 0.25rem 0.7rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    nav { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.3rem 0.65rem;
+      border: 2px solid transparent;
+    }
+    nav a:hover {
+      background: var(--card);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      padding: 2.8rem 0 2.4rem;
+      align-items: center;
+    }
+    .stickers { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .sticker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      transform: rotate(-1.5deg);
+    }
+    .s-coral { background: var(--coral); color: #fff; }
+    .s-mint { background: var(--mint); transform: rotate(1.5deg); }
+    .s-mustard { background: var(--mustard); }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      line-height: 1.08;
+      margin: 0 0 0.8rem;
+      font-weight: 800;
+    }
+    .hand { font-family: "Patrick Hand", cursive; color: var(--coral); }
+    .lead { font-size: 1.04rem; max-width: 48ch; margin: 0 0 1.25rem; }
+
+    /* BeatBot Synth Deck */
+    .synth-deck {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.15rem;
+      box-shadow: 6px 6px 0 var(--ink);
+      text-align: center;
+    }
+    .deck-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .beatbot {
+      width: 195px;
+      height: 155px;
+      transition: transform 0.1s;
+    }
+    .beatbot.bounce { transform: scale(1.05) translateY(-4px); }
+    .pads {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+    .pad {
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.55rem 0.25rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--paper);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .pad:active, .pad.hit {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+      background: var(--mint);
+    }
+    .groove-btn {
+      margin-top: 0.75rem;
+      width: 100%;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.55rem;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* Zine Projects */
+    .zine-heading {
+      display: inline-block;
+      background: var(--mint);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 0.25rem 0.8rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 1.1rem;
+    }
+    .zine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+      padding-bottom: 3rem;
+    }
+    .z-card {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 0.85rem;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 0.15s;
+    }
+    .z-card:hover { transform: translate(-2px, -2px); }
+    .z-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+    }
+    .z-card h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+    .z-card p { margin: 0; font-size: 0.88rem; color: #444; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container masthead">
+      <a class="logo" href="#">ARJUN.ZINE // 0208</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="stickers">
+          <span class="sticker s-coral">ROBOTICS</span>
+          <span class="sticker s-mint">AI &amp; ML</span>
+          <span class="sticker s-mustard">GUITAR + AUDIO</span>
+        </div>
+        <h1>Making robots, local AI &amp; <span class="hand">good noise</span>.</h1>
+        <p class="lead">
+          I'm Arjun Kulkarni—an engineering student at MIT-WPU Pune building hardware bots by day and jamming on guitar by night. Tap the <strong>BeatBot</strong> pads to test the synth!
+        </p>
+      </div>
+
+      <div class="synth-deck">
+        <div class="deck-top">
+          <span>BEATBOT_MK1</span>
+          <span id="deckStatus">IDLE • CLICK A PAD</span>
+        </div>
+
+        <svg class="beatbot" id="beatbot" viewBox="0 0 210 165" aria-label="BeatBot Synth Robot">
+          <!-- Speakers / Ears -->
+          <rect x="14" y="48" width="22" height="58" rx="6" fill="#ffd166" stroke="#18181b" stroke-width="3"/>
+          <rect x="174" y="48" width="22" height="58" rx="6" fill="#ffd166" stroke="#18181b" stroke-width="3"/>
+          <!-- Boombox Head -->
+          <rect x="38" y="28" width="134" height="96" rx="14" fill="#ffffff" stroke="#18181b" stroke-width="3.5"/>
+          <!-- Screen -->
+          <rect x="52" y="44" width="106" height="46" rx="8" fill="#18181b"/>
+          <circle id="bbEyeL" cx="84" cy="67" r="8" fill="#06d6a0"/>
+          <circle id="bbEyeR" cx="126" cy="67" r="8" fill="#06d6a0"/>
+          <!-- Equalizer bars -->
+          <rect x="68" y="102" width="12" height="12" fill="#ff6b4a"/>
+          <rect x="86" y="98" width="12" height="16" fill="#ffd166"/>
+          <rect x="104" y="100" width="12" height="14" fill="#06d6a0"/>
+          <rect x="122" y="96" width="12" height="18" fill="#ff6b4a"/>
+          <!-- Feet -->
+          <rect x="62" y="128" width="28" height="16" rx="4" fill="#18181b"/>
+          <rect x="120" y="128" width="28" height="16" rx="4" fill="#18181b"/>
+        </svg>
+
+        <div class="pads">
+          <button class="pad" data-sound="kick" type="button">KICK</button>
+          <button class="pad" data-sound="snare" type="button">SNARE</button>
+          <button class="pad" data-sound="chord" type="button">CHORD</button>
+          <button class="pad" data-sound="beep" type="button">BOT</button>
+        </div>
+        <button class="groove-btn" id="grooveBtn" type="button">▶ Play Auto-Groove</button>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="zine-heading">ISSUE #04: PROJECTS</h2>
+      <div class="zine-grid">
+        <article class="z-card">
+          <img src="../assets/cutebit.jpg" alt="CuteBit">
+          <h3>CuteBit Robot</h3>
+          <p>AI robot pet &amp; companion built for playful desktop interaction.</p>
+        </article>
+        <article class="z-card">
+          <img src="../assets/jarvis.jpg" alt="JARVIS">
+          <h3>JARVIS Assistant</h3>
+          <p>Local voice AI powered by Whisper, Mistral LLM &amp; EdgeTTS.</p>
+        </article>
+        <article class="z-card">
+          <img src="../assets/recon-ugv.png" alt="Disaster Recon UGV">
+          <h3>Disaster Recon UGV</h3>
+          <p>ESP32 rover with live camera streaming for disaster zones.</p>
+        </article>
+        <article class="z-card">
+          <img src="../assets/hospital.jpg" alt="Hospital Assistant">
+          <h3>Hospital Assistant</h3>
+          <p>Offline touchscreen kiosk that guides patients quickly.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const beatbot = document.getElementById('beatbot');
+    const deckStatus = document.getElementById('deckStatus');
+    let audioCtx = null;
+
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function bounceBot(label) {
+      deckStatus.textContent = `PLAYING: ${label.toUpperCase()}`;
+      beatbot.classList.add('bounce');
+      setTimeout(() => beatbot.classList.remove('bounce'), 110);
+    }
+
+    function playSound(type) {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      bounceBot(type);
+
+      if (type === 'kick') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+        gain.gain.setValueAtTime(0.6, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.17);
+      } else if (type === 'snare') {
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 0.1, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+        const src = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        src.buffer = buf;
+        gain.gain.value = 0.28;
+        src.connect(gain).connect(ctx.destination);
+        src.start(now);
+      } else if (type === 'chord') {
+        [261.6, 329.6, 392.0, 493.9].forEach(freq => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + 0.35);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.36);
+        });
+      } else if (type === 'beep') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.setValueAtTime(780, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.14);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.15);
+      }
+    }
+
+    document.querySelectorAll('.pad').forEach(btn => {
+      btn.addEventListener('click', () => playSound(btn.dataset.sound));
+    });
+
+    // Auto-groove loop
+    let loopId = null, step = 0;
+    const grooveBtn = document.getElementById('grooveBtn');
+    const pattern = ['kick', 'chord', 'snare', 'beep', 'kick', null, 'snare', 'chord'];
+    grooveBtn.addEventListener('click', () => {
+      if (loopId) {
+        clearInterval(loopId);
+        loopId = null;
+        grooveBtn.textContent = '▶ Play Auto-Groove';
+        deckStatus.textContent = 'PAUSED';
+        return;
+      }
+      grooveBtn.textContent = '■ Stop Auto-Groove';
+      loopId = setInterval(() => {
+        const s = pattern[step % pattern.length];
+        if (s) playSound(s);
+        step++;
+      }, 240);
+    });
+  </script>
+</body>
+</html>

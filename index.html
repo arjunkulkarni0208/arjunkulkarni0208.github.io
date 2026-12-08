@@ -1,44 +1,89 @@
 <!doctype html>
 <html lang="en">
-
-<script type="application/ld+json">
-{
-  "@context": "http://schema.org",
-  "@type": "Person",
-  "name": "Arjun Kulkarni",
-  "jobTitle": "B.Tech Student in Electronics and Communication AI & ML",
-  "url": "https://arjunkulkarni0208.github.io",
-  "sameAs": [
-    "https://www.linkedin.com/in/arjunkulkarni0208",
-    "https://github.com/arjunkulkarni0208",
-    "https://www.instagram.com/arjunkulkarni71"
-  ]
-}
-</script>
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Home — Arjun Kulkarni</title>
-  <meta name="description" content="Portfolio of Arjun Kulkarni, an Electronics and AI/ML Engineering Student based in Pune.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Portfolio of Arjun Kulkarni, an Electronics and AI/ML Engineering Student at MIT-WPU Pune working at MIT Tech Team.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arjun Kulkarni",
+    "jobTitle": "B.Tech Student in Electronics and Communication (AI & ML)",
+    "url": "https://arjunkulkarni0208.github.io",
+    "memberOf": {
+      "@type": "Organization",
+      "name": "MIT Tech Team",
+      "url": "https://robocon.in"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/arjunkulkarni0208",
+      "https://github.com/arjunkulkarni0208",
+      "https://www.instagram.com/arjunkulkarni71"
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html">Arjun Kulkarni</a>
-      <nav class="main-nav" id="mainNav">
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="blog.html">Blog</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+    <!-- Crab Bot peeping out on the top bar, following cursor / touch X -->
+    <div class="crab-stage" aria-hidden="true">
+      <div class="crab-bot" id="crabBot" title="Click me! *snip snip*">
+        <svg viewBox="0 0 68 34">
+          <g id="crabLegsA" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 20 L 9 18 L 6 25" />
+            <path d="M 18 24 L 11 23 L 9 27" />
+            <path d="M 50 22 L 58 20 L 61 26" />
+          </g>
+          <g id="crabLegsB" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M 18 22 L 10 20 L 7 26" />
+            <path d="M 50 20 L 59 18 L 62 25" />
+            <path d="M 50 24 L 57 23 L 59 27" />
+          </g>
+          <line x1="27" y1="13" x2="27" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <line x1="41" y1="13" x2="41" y2="9" stroke="#18181b" stroke-width="2.4" />
+          <circle cx="27" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle cx="41" cy="8" r="4.3" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+          <circle id="crabPupilL" cx="27" cy="8" r="2" fill="#18181b" />
+          <circle id="crabPupilR" cx="41" cy="8" r="2" fill="#18181b" />
+          <rect x="17" y="12" width="34" height="15" rx="7" fill="#ff6b4a" stroke="#18181b" stroke-width="2.3" />
+          <rect x="24" y="17" width="20" height="4.5" rx="2" fill="#18181b" />
+          <circle cx="28" cy="19.2" r="1.2" fill="#06d6a0" />
+          <circle cx="40" cy="19.2" r="1.2" fill="#ffd166" />
+          <g class="crab-claw-l">
+            <path d="M 17 23 C 11 23, 10 29, 15 30 C 18 30, 19 27, 17 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+          <g class="crab-claw-r">
+            <path d="M 51 23 C 57 23, 58 29, 53 30 C 50 30, 49 27, 51 25 Z" fill="#ffd166" stroke="#18181b" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="crab-bubble" id="crabBubble">*snip snip* 🦀</div>
+
+    <div class="header-bar">
+      <div class="container header-inner">
+        <div class="brand-cluster">
+          <a class="logo" href="index.html">Arjun Kulkarni</a>
+          <span class="telemetry-pill"><span class="led-dot"></span> <span id="coordReadout">X:0000 Y:0000</span></span>
+        </div>
+
+        <div class="header-actions">
+          <nav class="main-nav" id="mainNav">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+          <button class="fx-toggle" id="fxToggle" type="button" title="Toggle UI Synth Sounds">🔊 FX</button>
+          <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -46,33 +91,171 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <h1 class="scribble">Welcome — I build stuff</h1>
-          <p>Designer, developer and electronics tinkerer. I love music, coffee, and tiny hardware projects.</p>
-          <p><a class="btn" href="projects.html">See Projects</a></p>
+          <div class="stickers">
+            <span class="sticker s-coral">ROBOTICS</span>
+            <span class="sticker s-mint">AI &amp; ML</span>
+            <span class="sticker s-mustard">GUITAR + AUDIO</span>
+            <a class="sticker s-cyan" href="https://robocon.in" target="_blank" rel="noopener">⚙ MIT TECH TEAM ↗</a>
+          </div>
+
+          <h1 class="hero-title">Building robots, local AI &amp; <span class="hand">good noise</span>.</h1>
+          <p class="hero-lead">
+            <strong>I'm Arjun Kulkarni.</strong> Designer, developer, and electronics tinkerer studying ECE (AI &amp; ML) at MIT-WPU, Pune, and building competitive robotics at
+            <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a>.
+            I love music, coffee, and tiny hardware projects.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn" href="projects.html">See All Projects →</a>
+            <a class="btn btn-secondary" href="about.html">About Me</a>
+          </div>
         </div>
-        <div class="hero-image">
-          <img src="assets/hero.jpg" alt="Hero image (replace in assets folder)">
+
+        <div class="synth-deck reactive-card tech-corners">
+          <div class="deck-top">
+            <span>BEATBOT_SYNTH // MK-II</span>
+            <span class="deck-status" id="deckStatus">READY • KEYS [1-4]</span>
+          </div>
+
+          <svg class="beatbot" id="beatbot" viewBox="0 0 210 165" aria-label="Interactive BeatBot Synth Robot">
+            <line x1="105" y1="28" x2="105" y2="11" stroke="#18181b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="105" cy="9" r="5.5" fill="#ff6b4a" stroke="#18181b" stroke-width="2.5"/>
+            <rect x="14" y="48" width="22" height="58" rx="6" fill="#ffd166" stroke="#18181b" stroke-width="3"/>
+            <circle cx="25" cy="65" r="4.5" fill="#18181b"/>
+            <circle cx="25" cy="89" r="6" fill="#18181b"/>
+            <rect x="174" y="48" width="22" height="58" rx="6" fill="#ffd166" stroke="#18181b" stroke-width="3"/>
+            <circle cx="185" cy="65" r="4.5" fill="#18181b"/>
+            <circle cx="185" cy="89" r="6" fill="#18181b"/>
+            <rect x="38" y="28" width="134" height="96" rx="14" fill="#ffffff" stroke="#18181b" stroke-width="3.5"/>
+            <rect x="52" y="44" width="106" height="46" rx="8" fill="#18181b"/>
+            <circle id="bbEyeL" cx="84" cy="67" r="8" fill="#06d6a0"/>
+            <circle id="bbEyeR" cx="126" cy="67" r="8" fill="#06d6a0"/>
+            <rect x="64" y="102" width="12" height="12" fill="#ff6b4a" stroke="#18181b" stroke-width="1.5"/>
+            <rect x="82" y="97" width="12" height="17" fill="#ffd166" stroke="#18181b" stroke-width="1.5"/>
+            <rect x="100" y="100" width="12" height="14" fill="#06d6a0" stroke="#18181b" stroke-width="1.5"/>
+            <rect x="118" y="95" width="12" height="19" fill="#38bdf8" stroke="#18181b" stroke-width="1.5"/>
+            <rect x="136" y="101" width="12" height="13" fill="#ff6b4a" stroke="#18181b" stroke-width="1.5"/>
+            <rect x="62" y="128" width="28" height="16" rx="4" fill="#18181b"/>
+            <rect x="120" y="128" width="28" height="16" rx="4" fill="#18181b"/>
+          </svg>
+
+          <div class="pads">
+            <button class="pad" data-sound="kick" type="button">KICK<small>[1]</small></button>
+            <button class="pad" data-sound="snare" type="button">SNARE<small>[2]</small></button>
+            <button class="pad" data-sound="chord" type="button">CHORD<small>[3]</small></button>
+            <button class="pad" data-sound="beep" type="button">BOT<small>[4]</small></button>
+          </div>
+          <button class="groove-btn" id="grooveBtn" type="button">▶ Play Lo-Fi Groove</button>
         </div>
       </div>
     </section>
 
-    <section class="summary container">
-      <div class="card">
+    <!-- Homepage Project Boxes (2-column grid, hover to reveal description, no images on homepage) -->
+    <section class="home-projects container">
+      <div class="section-bar">
+        <h2 class="zine-heading" style="margin:0;">FEATURED BUILDS</h2>
+        <span class="section-hint">HOVER BOX TO INSPECT • CLICK FOR PHOTOS &amp; CODE</span>
+      </div>
+
+      <div class="project-boxes">
+        <a class="project-box reactive-card" href="projects.html#cutebit">
+          <div class="project-box-meta">
+            <span class="proj-num">01</span>
+            <span class="proj-tag">ROBOTICS • AI PET</span>
+          </div>
+          <div class="project-box-title">
+            <h3>CuteBit Robot</h3>
+            <span class="proj-arrow">OPEN →</span>
+          </div>
+          <div class="project-reveal">
+            <div class="project-reveal-inner">
+              <div class="project-reveal-content">
+                <p>An expressive AI robot pet and desktop companion designed for playful human-robot interaction.</p>
+                <span class="reveal-cta">View photo &amp; repo →</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="project-box reactive-card" href="projects.html#jarvis">
+          <div class="project-box-meta">
+            <span class="proj-num">02</span>
+            <span class="proj-tag">WHISPER • MISTRAL • TTS</span>
+          </div>
+          <div class="project-box-title">
+            <h3>AI Voice Assistant (JARVIS)</h3>
+            <span class="proj-arrow">OPEN →</span>
+          </div>
+          <div class="project-reveal">
+            <div class="project-reveal-inner">
+              <div class="project-reveal-content">
+                <p>A locally running AI voice agent inspired by J.A.R.V.I.S. from the MCU, built with Whisper, Mistral LLM, and EdgeTTS.</p>
+                <span class="reveal-cta">View photo &amp; repo →</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="project-box reactive-card" href="projects.html#recon-ugv">
+          <div class="project-box-meta">
+            <span class="proj-num">03</span>
+            <span class="proj-tag">ESP32 • LIVE CAM • UGV</span>
+          </div>
+          <div class="project-box-title">
+            <h3>Disaster Reconnaissance UGV</h3>
+            <span class="proj-arrow">OPEN →</span>
+          </div>
+          <div class="project-reveal">
+            <div class="project-reveal-inner">
+              <div class="project-reveal-content">
+                <p>An ESP32-powered unmanned ground vehicle equipped with live camera streaming for remote reconnaissance in disaster zones.</p>
+                <span class="reveal-cta">View photo &amp; repo →</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="project-box reactive-card" href="projects.html#hospital">
+          <div class="project-box-meta">
+            <span class="proj-num">04</span>
+            <span class="proj-tag">OFFLINE AI • KIOSK</span>
+          </div>
+          <div class="project-box-title">
+            <h3>Hospital Assistant</h3>
+            <span class="proj-arrow">OPEN →</span>
+          </div>
+          <div class="project-reveal">
+            <div class="project-reveal-inner">
+              <div class="project-reveal-content">
+                <p>An offline, touchscreen-based smart kiosk that guides patients, suggests the right doctor, and simplifies hospital entry within seconds.</p>
+                <span class="reveal-cta">View photo &amp; repo →</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="summary-grid container">
+      <div class="summary-card reactive-card tech-corners">
+        <span class="card-kicker">01 // LAB &amp; TEAM</span>
         <h3>Know me better</h3>
-        <p></p>
-        <p><a class="link" href="about.html">About me →</a></p>
+        <p>Working on robotics at <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a>, coding on Linux, and playing guitar.</p>
+        <a class="btn btn-mint btn-sm" href="about.html">About me →</a>
       </div>
 
-      <div class="card">
+      <div class="summary-card reactive-card tech-corners">
+        <span class="card-kicker">02 // LOGBOOK</span>
         <h3>Blog</h3>
-        <p>Latest thoughts, tutorials and writeups.</p>
-        <p><a class="link" href="blog.html">Read the Blog →</a></p>
+        <p>Latest thoughts, side-project build logs, tutorials, and writeups.</p>
+        <a class="btn btn-secondary btn-sm" href="blog.html">Read the Blog →</a>
       </div>
 
-      <div class="card">
+      <div class="summary-card reactive-card tech-corners">
+        <span class="card-kicker">03 // SIGNAL</span>
         <h3>Contact</h3>
-        <p>Want to collaborate? Ping me.</p>
-        <p><a class="link" href="contact.html">Contact →</a></p>
+        <p>Want to collaborate on hardware, AI, or music? Ping me anytime.</p>
+        <a class="btn btn-secondary btn-sm" href="contact.html">Contact →</a>
       </div>
     </section>
   </main>
@@ -81,41 +264,18 @@
     <div class="container footer-inner">
       <div>
         <strong>Arjun Kulkarni</strong>
-        <p>Maker • Developer • Musician</p>
+        <p class="mono" style="margin:0.2rem 0 0;font-size:0.8rem;color:var(--muted);">Maker • Developer • Musician • <a class="tech-link" href="https://robocon.in" target="_blank" rel="noopener">MIT Tech Team</a></p>
       </div>
       <div class="socials">
-        <a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank">in</a>
-        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank">Buy Me a Coffee</a>
-        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank">Insta</a>
+        <a href="https://github.com/arjunkulkarni0208" aria-label="GitHub" class="social" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/arjunkulkarni0208" aria-label="LinkedIn" class="social" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://buymeacoffee.com/arjunkulkarni" aria-label="Buy Me a Coffee" class="social" target="_blank" rel="noopener">☕ Coffee</a>
+        <a href="https://instagram.com/arjunkulkarni71" aria-label="Instagram" class="social" target="_blank" rel="noopener">Insta</a>
       </div>
     </div>
     <div class="copyright">© <span id="year"></span> Arjun Kulkarni</div>
   </footer>
 
-<script>
-  // small nav toggler
-  const navToggle = document.getElementById('navToggle');
-  const mainNav = document.getElementById('mainNav');
-  navToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('open');
-  });
-
-  // current year
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+  <script src="js/main.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
